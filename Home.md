@@ -20,3 +20,6 @@ This is a great summary of the major Cocoa/Cocoa Touch software design patterns,
 This is a really good, super basic example use case: http://iosdevelopertips.com/objective-c/the-basics-of-protocols-and-delegates.html.
 
 Working with protocols: https://developer.apple.com/library/ios/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/WorkingwithProtocols/WorkingwithProtocols.html
+
+## Style Guide
+We're adhering to [Ray Wenderlich's style guide.](https://github.com/raywenderlich/objective-c-style-guide)
