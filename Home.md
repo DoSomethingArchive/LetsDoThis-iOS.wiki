@@ -19,7 +19,9 @@ The `NewsFeedView` queries the LDT News API to populate the News Feed content an
 
 
 ### Building locally
-Our `LDTAppDelegate` stores a global `jsLocation` property that all `RCTRootView` classes should use, in order to make local development easier.  Local development requires running `npm start` in the project directory (as you'll see the red React Screen of Death tell you if you build without it).
+Our `LDTAppDelegate` stores a global `jsLocation` property that all `RCTRootView` classes should use, in order to make local development easier.  Developing from `localhost` requires running the command below in the project directory (you'll see a red React Screen of Death if you build without it):
+
+ `(JS_DIR=`pwd`/ReactComponent; cd node_modules/react-native; npm run start -- --root $JS_DIR)`
 
 ### Hacks for now:
 To develop locally, I comment/uncomment relevant lines in `LDTAppDelgate - (BOOL)application:didFinishLaunchingWithOptions:` (see inline comments).
