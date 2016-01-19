@@ -18,7 +18,7 @@ We're using React Native to render the News Feed.  The `LDTNewsFeedViewControlle
 The `NewsFeedView` queries the LDT News API to populate the News Feed content and render it as a React Native `ListView`.
 
 
-## Building locally
+### Building locally
 Our `LDTAppDelegate` stores a global `jsLocation` property that all `RCTRootView` classes should use, in order to make local development easier.  Local development requires running `npm start` in the project directory (as you'll see the red React Screen of Death tell you if you build without it).
 
 ### Hacks for now:
