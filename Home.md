@@ -25,4 +25,4 @@ NSURL *jsCodeLocation = ((LDTAppDelegate *)[UIApplication sharedApplication].del
 RCTRootView *rootView = [[RCTRootView alloc] initWithBundleURL:jsCodeLocation moduleName: @"NewsFeedView" initialProperties:nil launchOptions:nil];
 ````
 
-`LDTAppDelegate -(BOOL)application:didFinishLaunchingWithOptions:` determines whether to run React Native from a [local development server or from the offline bundle](https://facebook.github.io/react-native/docs/running-on-device-ios.html) based on the `environment.plist` value for `"ReactNativeUseOfflineBundle"` (see [#781](https://github.com/DoSomething/LetsDoThis-iOS/pull/781)). 
+`LDTAppDelegate -(BOOL)application:didFinishLaunchingWithOptions:` determines whether to run React Native from a [local development server or from the offline bundle](https://facebook.github.io/react-native/docs/running-on-device-ios.html) based on the `environment.plist` value for `ReactNativeUseOfflineBundle` (see [#781](https://github.com/DoSomething/LetsDoThis-iOS/pull/781)). 
