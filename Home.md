@@ -7,7 +7,6 @@ Add the following files to the project, which are untracked in our repo:
 * Lets Do This/keys.plist
 * Lets Do This/Resources/Fonts/Brandon_bld.otf
 * Lets Do This/Resources/Fonts/Brandon_med.otf
-* Lets Do This/main.jsbundle -- Required for React Native
 
 ## Contributing
 * We use [Gitflow](http://nvie.com/posts/a-successful-git-branching-model/) for branching.
