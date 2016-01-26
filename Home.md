@@ -5,6 +5,7 @@ Run `pod install` to create `Lets Do This.xcworkspace.` Working on the News Feed
 #### Untracked files
 Add the following files to the project, which are untracked in our repo:
 * Lets Do This/keys.plist
+* Lets Do This/environment.plist
 * Lets Do This/Resources/Fonts/Brandon_bld.otf
 * Lets Do This/Resources/Fonts/Brandon_med.otf
 
@@ -13,12 +14,15 @@ Add the following files to the project, which are untracked in our repo:
 * We're  adhering to [Ray Wenderlich's style guide.](https://github.com/raywenderlich/objective-c-style-guide)
 
 ## React Native
-We're using React Native to render the News Feed.  The `LDTNewsFeedViewController` view is set to a [`RCTRootView`](https://github.com/facebook/react-native/blob/master/React/Base/RCTRootView.h) which embeds a `NewsFeedView` React Native component.
+We're using React Native to render the News Feed.  
 
-The `NewsFeedView` queries the LDT News API to populate the News Feed content and render it as a React Native `ListView`.
+The `LDTNewsFeedViewController` view is set to a [`RCTRootView`](https://github.com/facebook/react-native/blob/master/React/Base/RCTRootView.h) which embeds a `NewsFeedView` React Native component.  The `NewsFeedView` queries the LDT News API to populate the News Feed content and render it as a React Native `ListView`.
 
-### Building locally
-Our `LDTAppDelegate` stores a global `jsLocation` property that all `RCTRootView` classes should use, in order to make local development easier.
+### Local development
+`LDTAppDelegate.jsCodeLocation` is a `NSURL` property which all `RCTRootView` instances should use to facilitate local development.
+````
+NSURL *jsCodeLocation = ((LDTAppDelegate *)[UIApplication sharedApplication].delegate).jsCodeLocation;
+RCTRootView *rootView = [[RCTRootView alloc] initWithBundleURL:jsCodeLocation moduleName: @"NewsFeedView" initialProperties:nil launchOptions:nil];
+````
 
-### Hacks for now:
-To develop locally, I comment/uncomment relevant lines in `LDTAppDelgate - (BOOL)application:didFinishLaunchingWithOptions:` (see inline comments). If developing locally, you'll need to run `npm start` within the root directory to start the Node server.
+`LDTAppDelegate -(BOOL)application:didFinishLaunchingWithOptions:` determines whether to run React Native from a [local development server or from the offline bundle](https://facebook.github.io/react-native/docs/running-on-device-ios.html) based on the `environment.plist` value for `"ReactNativeUseOfflineBundle"` (see [#781](https://github.com/DoSomething/LetsDoThis-iOS/pull/781)). 
