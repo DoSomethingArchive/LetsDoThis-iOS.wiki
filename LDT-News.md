@@ -1,0 +1,1 @@
+`get_category_index` - JSON API is hacked to allow modifying `hide_empty` 
