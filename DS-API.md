@@ -19,24 +19,28 @@ Docs: [Northstar API](https://github.com/DoSomething/northstar/blob/dev/document
 
 - **POST**  `northstar.dosomething.org/v1/reportbacks`
 
-### Campaigns
+### Campaign
 
 - **GET**  `www.dosomething.org/api/v1/campaigns/:id`
 
-- **GET**  `www.dosomething.org/api/v1/campaigns?term_ids=:id&count=100` -- Cause Detail list of Campaigns
-
 - **GET**  `www.dosomething.org/api/v1/reportback-items?load_user=true&status=approved,promoted&campaigns=%id&count=50`
 
-### Users
-We only need to load a User's signups because we get passed a `user` object in the `reportback-items` response.
+### Profile
+We only need to load a User's signups because we get passed a `user` object in the `reportback-items` response when viewing a Campaign (or from the `[DSOUserManager sharedInstance].user` if Current User).
 
 - **GET**   `northstar.dosomething.org/v1/signups?user=:id&count=200`
+
+### Actions
+
+- **GET**   `http://live-ltd-news.pantheon.io/api/get_category_index/` -- Cause List (initial Actions screen)
+
+- **GET**  `www.dosomething.org/api/v1/campaigns?term_ids=:id&count=100` -- Cause Detail list of Campaigns
 
 ### News
 
 - **GET**   `http://live-ltd-news.pantheon.io/api/get_posts?count=50/` -- News Feed
 
-- **GET**   `http://live-ltd-news.pantheon.io/api/get_category_index/` -- Cause List (initial Actions screen)
+
 
 ## Notes
 
