@@ -1,3 +1,5 @@
+DoSomething iOS is a hybrid React Native app, consisting of views with both native code (from xib's) and React Native components.
+
 ## Installation
 1. [Install React Native](https://facebook.github.io/react-native/docs/getting-started.html#requirements)
 2. Run `pod install` to create `Lets Do This.xcworkspace.`
@@ -6,6 +8,20 @@
     * Lets Do This/environment.plist
     * Lets Do This/Resources/Fonts/Brandon_bld.otf
     * Lets Do This/Resources/Fonts/Brandon_med.otf
+
+## Cocoapods
+* `AFNetworking` - Our `DSOAPI` class is a subclass of `AFHTTPSessionManager` which makes all native networking requests and returns relevant Model classes in its completion handlers
+* `Crashlytics` - Logs crashes, non-fatal errors
+* `Fabric` - For internal staff distribution of test builds
+* `GoogleAnalytics`
+* `NewRelicAgent`
+* `NSString+RemoveEmoji` - Checks if a `NSString` contains emojii, which we want to filter from a user's name or email, and from [Reportback Captions until supported](https://github.com/DoSomething/phoenix/issues/6167)
+* `Parse` - Used for push notifications. We currently implement push notifications by manually sending within Parse, that simply launch the app upon opening
+* `SDWebImage` - Used by native code for requesting and caching network images
+* `SSKeychain` - Used by `DSOAPI` and `DSOUserManager` for easy Keychain methods
+* `SVProgressHUD` - Displays Loading indicator when waiting for a network request to complete, blocks user from submitting multiple times or navigating to a different view while waiting for response
+* `TSMessages` - Our own [DS fork](https://github.com/DoSomething/TSmessages) of the `TSMessages` Cocoapod, used by native networking request completion handlers and native form validation
+
 
 ## Contributing
 * We use [Gitflow](http://nvie.com/posts/a-successful-git-branching-model/) for branching and managing releases.
