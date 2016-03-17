@@ -1,6 +1,8 @@
 ## Network Requests
 `https` is used for all protocols.
 
+Docs: [Northstar API](https://github.com/DoSomething/northstar/blob/dev/documentation/README.md) | [Phoenix API](https://github.com/DoSomething/phoenix/wiki/api)
+
 ### Authentication
 - **POST** `northstar.dosomething.org/v1/auth/register?create_drupal_user=1`
 
@@ -30,7 +32,7 @@ We only need to load a User's signups because we get passed a `user` object in t
 
 - **GET**   `northstar.dosomething.org/v1/signups?user=:id&count=200`
 
-## News
+### News
 
 - **GET**   `http://live-ltd-news.pantheon.io/api/get_posts?count=50/` -- News Feed
 
@@ -38,7 +40,7 @@ We only need to load a User's signups because we get passed a `user` object in t
 
 ## Notes
 
-#### User language and Campaign status
+### User language and Campaign status
 
 A campaign's `status` is set to `active` or `closed` based on the start/end dates of the Campaign's current Run in the US English language (because the endpoint is checking against our Northstar API user's language is set to, which is US English).
 
