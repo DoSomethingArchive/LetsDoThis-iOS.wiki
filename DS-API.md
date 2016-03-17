@@ -40,12 +40,13 @@ We only need to load a User's signups because we get passed a `user` object in t
 
 ## Notes
 
+### Count parameters
+
+The requests where we're setting a `count` value is a hack until add pagination support to API requests (infinite scrolling). [#967](https://github.com/DoSomething/LetsDoThis-iOS/issues/967)
+
 ### User language and Campaign status
 
 A campaign's `status` is set to `active` or `closed` based on the start/end dates of the Campaign's current Run in the US English language (because the endpoint is checking against our Northstar API user's language is set to, which is US English).
 
-### Count parameters
-
-The requests where we're setting a `count` value is a hack until add pagination support to API requests (infinite scrolling).
 
 
