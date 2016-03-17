@@ -21,8 +21,6 @@ We use WordPress Posts to model our News stories. [[All Posts](https://live-ltd-
 ### Categories
 We use WordPress Categories to model our Cause taxonomy vocabulary. [[Edit Categories](https://live-ltd-news.pantheon.io/wp-admin/edit-tags.php?taxonomy=category)]
 
-Do not edit these unless you know what you're doing.
-
 Public facing fields:
 * Title
 * Description - Appears on the Cause Detail
