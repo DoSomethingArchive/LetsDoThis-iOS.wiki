@@ -21,8 +21,3 @@ DoSomething iOS is a hybrid React Native app, using a combination of both native
 * `SSKeychain` - Used by `DSOAPI` and `DSOUserManager` for easy Keychain methods
 * `SVProgressHUD` - Displays Loading indicator when waiting for a network request to complete, blocks user from submitting multiple times or navigating to a different view while waiting for response
 * `TSMessages` - Our own [DS fork](https://github.com/DoSomething/TSmessages) of the `TSMessages` Cocoapod, used by native networking request completion handlers and native form validation
-
-
-## Contributing
-* We use [Gitflow](http://nvie.com/posts/a-successful-git-branching-model/) for branching and managing releases.
-* We're adhering to [Ray Wenderlich's style guide.](https://github.com/raywenderlich/objective-c-style-guide)
