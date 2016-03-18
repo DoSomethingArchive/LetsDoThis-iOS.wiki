@@ -1,7 +1,7 @@
 ## Overview
 
-* We use [Gitflow](http://nvie.com/posts/a-successful-git-branching-model/) for branching and managing releases.
-* We're adhering to [Ray Wenderlich's style guide.](https://github.com/raywenderlich/objective-c-style-guide)
+* [Gitflow](http://nvie.com/posts/a-successful-git-branching-model/) -- branch naming convention, managing releases
+* [Ray Wenderlich's style guide](https://github.com/raywenderlich/objective-c-style-guide)
 
 ### Networking
 * `DSOAPI` - subclass of `AFHTTPSessionManager`, handles all requests to the DS API and transforms response into relevant Model classes. 
@@ -21,7 +21,7 @@
 
 ## Building
 
-In our `[LDTAppDelegate application:didFinishLaunchingWithOptions:]`, we compile React Native from either a [local development server or from the offline bundle](https://facebook.github.io/react-native/docs/running-on-device-ios.html) based on the `environment.plist` value for `ReactNativeUseOfflineBundle` (see [#781](https://github.com/DoSomething/LetsDoThis-iOS/pull/781)). 
+In our `[LDTAppDelegate application:didFinishLaunchingWithOptions:]`, we compile React Native from either a [local development server or from the offline bundle](https://facebook.github.io/react-native/docs/running-on-device-ios.html) based on the `environment.plist` value for `ReactNativeUseOfflineBundle` ([pull/#781](https://github.com/DoSomething/LetsDoThis-iOS/pull/781)). 
 
 * When building to device or archiving, make sure your `ReactNativeUseOfflineBundle` is set to `YES` in your `environment.plist`, otherwise the build fails on device with a `npm` not running.
 
@@ -40,8 +40,8 @@ In our `[LDTAppDelegate application:didFinishLaunchingWithOptions:]`, we compile
 
 Our Profile and Campaign view were originally built in [native code](https://github.com/DoSomething/LetsDoThis-iOS/pull/831), but we refactored in React Native for faster view building, and easier dynamic heights (refs [pull#687](https://github.com/DoSomething/LetsDoThis-iOS/pull/687), [pull#706](https://github.com/DoSomething/LetsDoThis-iOS/pull/706))
  
-* [LDTCampaignDetailViewController](https://github.com/DoSomething/LetsDoThis-iOS/blob/8681087f29276fa077b50f182d93695ce30cebce/Lets%20Do%20This/Controllers/Campaign/LDTCampaignDetailViewController.m) - `UICollectionView`
-*  [LDTProfileViewController](https://github.com/DoSomething/LetsDoThis-iOS/blob/8681087f29276fa077b50f182d93695ce30cebce/Lets%20Do%20This/Controllers/Profile/LDTProfileViewController.m) - - `UITableView`
+* [LDTCampaignDetailViewController](https://github.com/DoSomething/LetsDoThis-iOS/blob/8681087f29276fa077b50f182d93695ce30cebce/Lets%20Do%20This/Controllers/Campaign/LDTCampaignDetailViewController.m) - used `UICollectionView`
+*  [LDTProfileViewController](https://github.com/DoSomething/LetsDoThis-iOS/blob/8681087f29276fa077b50f182d93695ce30cebce/Lets%20Do%20This/Controllers/Profile/LDTProfileViewController.m) - used `UITableView`
 
 Signups were originally modeled as a `DSOCampaignSignup` class, before the Phoenix Signups API endpoint existed. ([pull#917](https://github.com/DoSomething/LetsDoThis-iOS/pull/917))
 
@@ -50,6 +50,8 @@ The `DSOUser` used to contain a `campaignSignups` property used to store User's 
 
 ### RIP
 
-* [`InterfaceBuilderView`](https://github.com/DoSomething/LetsDoThis-iOS/pull/886/) - Helper class for creating a `UIView` from a xib with corresponding `.h` and `.m` files. Was used by the native [`LDTReportbackItemDetailView`](https://github.com/DoSomething/LetsDoThis-iOS/pull/831)
+* `InterfaceBuilderView` [pull#886](https://github.com/DoSomething/LetsDoThis-iOS/pull/886/) - Helper class for creating a `UIView` from a xib with corresponding `.h` and `.m` files. Was used by the native [`LDTReportbackItemDetailView`](https://github.com/DoSomething/LetsDoThis-iOS/pull/831)
 
-* [`LDTCampaignListViewController`](https://github.com/DoSomething/LetsDoThis-iOS/pull/725) - aka The Main Feed. Was our initial first screen in v1.0.0. Implemented a `UICollectionView`, which had 4 `LDTCampaignCollectionViewCellContainer` cells for 4 different taxonomy terms (aka Interest Groups). A `LDTCampaignCollectionViewCellContainer` also contained an inner `UICollectionView` that displayed Campaigns and Reportbacks for a given Taxonomy Term and scrolled vertically. The user could swipe left and right to view the different Terms, because the outer `UICollectionView` scrolled horizontally. 
+* `LDTCampaignListViewController` [pull#725](https://github.com/DoSomething/LetsDoThis-iOS/pull/725) - aka The Main Feed. Was our initial first screen in v1.0.0. Implemented a `UICollectionView`, which had 4 `LDTCampaignCollectionViewCellContainer` cells for 4 different taxonomy terms (aka Interest Groups). A `LDTCampaignCollectionViewCellContainer` also contained an inner `UICollectionView` that displayed Campaigns and Reportbacks for a given Taxonomy Term and scrolled vertically. The user could swipe left and right to view the different Terms, because the outer `UICollectionView` scrolled horizontally. 
+
+    * `LDTReportbackItemDetailSingleViewController` [pull#831](https://github.com/DoSomething/LetsDoThis-iOS/pull/831) - Single view of a Reportback Item the User would be presented with upon selecting an item in the Main Feed Reportback Gallery
