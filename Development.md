@@ -1,7 +1,7 @@
 DoSomething iOS was a completely native app as of 1.0.0. Version 1.0.1 introduced React Native for new features (News Feed, Cause List). As of 1.1.0:
 
 **Native**
-* Our root tab bar controller, all navigation controllers, image picker controllers
+* Our root tab bar controller, all navigation controllers, image picker controllers, activity view controllers
 * Onboarding
 * Login / Register
 * Submit Reportback
