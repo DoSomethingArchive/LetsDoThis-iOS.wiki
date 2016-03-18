@@ -1,7 +1,9 @@
 ## Overview
 
-### Networking
+* We use [Gitflow](http://nvie.com/posts/a-successful-git-branching-model/) for branching and managing releases.
+* We're adhering to [Ray Wenderlich's style guide.](https://github.com/raywenderlich/objective-c-style-guide)
 
+### Networking
 * `DSOAPI` - subclass of `AFHTTPSessionManager`, handles all requests to the DS API and transforms response into relevant Model classes. 
     - Ideally this class will moved out of this repo and into our [SlothKit CocoaPod](https://github.com/DoSomething/slothkit.objc) to re-use networking code, like Github's [Octokit](https://octokit.github.io/)
 
@@ -24,6 +26,7 @@ In our `[LDTAppDelegate application:didFinishLaunchingWithOptions:]`, we compile
 * When building to device or archiving, make sure your `ReactNativeUseOfflineBundle` is set to `YES` in your `environment.plist`, otherwise the build fails on device with a `npm` not running.
 
 * Alternatively, when developing locally and testing in iOS Simulator,  `ReactNativeUseOfflineBundle` must be set to `NO`. Testing in Simulator with the value set to `YES` will result in a: `Unable to execute JS call: __fbBatchedBridge is undefined` error until we fix [#920](https://github.com/DoSomething/LetsDoThis-iOS/issues/920) -- this may be a local setup issue only.
+
 
 ## Notes
 
