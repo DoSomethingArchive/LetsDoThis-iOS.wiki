@@ -1,4 +1,6 @@
-DoSomething iOS was a completely native app as of 1.0.0. Version 1.0.1 introduced React Native for new features (News Feed, Cause List). As of 1.1.0:
+DoSomething iOS was a completely native app as of 1.0.0. 
+
+1.0.1 introduced React Native for new features (News Feed, Cause List). As of 1.1.0:
 
 **Native**
 * Our root tab bar controller, all navigation controllers, image picker controllers, activity view controllers
@@ -22,7 +24,7 @@ Our `LDTAppDelegate` contains a public readonly `RCTBridge` property `bridge` th
 
 * `DSOUserManager` - singleton class with a `user` property, which stores our logged in `DSOUser` (also referred to as Current User in documentation) 
     - Also contains a `campaigns` property - an array of `DSOCampaign` objects loaded from `DSOAPI`. We store these in memory to avoid making extraneous network calls. This may get refactored to store in Core Data to further cut down on network calls [#734](https://github.com/DoSomething/LetsDoThis-iOS/issues/734)
-    - Calls `DSOAPI` methods on behalf of the Current User with various completion and error handlers, such as logging errors to Crashlytics. Probably won't ever be moved to SlothKit because of so many app-specific tasks that happen here.
+    - Calls `DSOAPI` methods on behalf of the Current User with various completion and error handlers, such as logging errors to Crashlytics or dispatching events to React Native 
 
 ### Controllers
 
