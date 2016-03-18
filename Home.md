@@ -10,7 +10,7 @@ DoSomething iOS is a hybrid React Native app, using a combination of both native
     * Lets Do This/Resources/Fonts/Brandon_med.otf
 
 ## Cocoapods
-* `AFNetworking` - Our `DSOAPI` class is a subclass of `AFHTTPSessionManager` which makes all native networking requests and returns relevant Model classes in its completion handlers
+* `AFNetworking` - Used by native `DSOAPI` class
 * `Crashlytics` - Logs crashes, non-fatal errors
 * `Fabric` - For internal staff distribution of test builds
 * `GoogleAnalytics`
