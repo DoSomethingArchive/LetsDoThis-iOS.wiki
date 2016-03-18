@@ -43,12 +43,11 @@ Our Profile and Campaign view were originally built in [native code](https://git
 * [LDTCampaignDetailViewController](https://github.com/DoSomething/LetsDoThis-iOS/blob/8681087f29276fa077b50f182d93695ce30cebce/Lets%20Do%20This/Controllers/Campaign/LDTCampaignDetailViewController.m) - used `UICollectionView`
 *  [LDTProfileViewController](https://github.com/DoSomething/LetsDoThis-iOS/blob/8681087f29276fa077b50f182d93695ce30cebce/Lets%20Do%20This/Controllers/Profile/LDTProfileViewController.m) - used `UITableView`
 
-Signups were originally modeled as a `DSOCampaignSignup` class, before the Phoenix Signups API endpoint existed. ([pull#917](https://github.com/DoSomething/LetsDoThis-iOS/pull/917))
-
-The `DSOUser` used to contain a `campaignSignups` property used to store User's `DSOCampaignSignup`s. For the Current User, we'd load the `campaignSignups` in memory upon app launch, to indicate which Campaigns the Current user has signed up for when viewing a list of Campaigns. The visual indicator in the list of Campaigns has since been removed (see Main Feed below), so instead of loading the Current User's Signups on upon app launch --  we query the Signups API to check if the Current User has signed up / completed the Campaign when loading the Campaign Detail. ([pull#844](https://github.com/DoSomething/LetsDoThis-iOS/pull/844)). 
-
+Signups are currently modeled with the `DSOSignup` class -- originally was a `DSOCampaignSignup` class, before the Phoenix Signups API endpoint existed. ([pull#917](https://github.com/DoSomething/LetsDoThis-iOS/pull/917)). We don't do much with these (and the `DSOReportback`) besides sending them to React Native via `LDTAppDelegate.bridge.eventDispatcher`.
 
 ### RIP
+
+* `DSOUser.campaignSignups` [pull#844](https://github.com/DoSomething/LetsDoThis-iOS/pull/844) - array storing a User's `DSOCampaignSignup`'s. Upon app launch, we'd load the Current User's `campaignSignups` to be able to indicate which Campaigns the Current User has signed up for when viewing a list of Campaigns. The visual indicator in the list of Campaigns has since been removed (see Main Feed below), we now query the Signups API on demand if we need to know the Current User's Signups (currently when either viewing a Campaign or Self Profile)
 
 * `InterfaceBuilderView` [pull#886](https://github.com/DoSomething/LetsDoThis-iOS/pull/886/) - Helper class for creating a `UIView` from a xib with corresponding `.h` and `.m` files. Was used by the native [`LDTReportbackItemDetailView`](https://github.com/DoSomething/LetsDoThis-iOS/pull/831)
 
