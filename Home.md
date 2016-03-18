@@ -9,6 +9,10 @@ DoSomething iOS is a hybrid React Native app, using a combination of both native
     * Lets Do This/Resources/Fonts/Brandon_bld.otf
     * Lets Do This/Resources/Fonts/Brandon_med.otf
 
+## Contributing
+* [Gitflow](http://nvie.com/posts/a-successful-git-branching-model/) -- branch naming convention, managing releases
+* [Ray Wenderlich's style guide](https://github.com/raywenderlich/objective-c-style-guide)
+
 ## Cocoapods
 * `AFNetworking` - Used by native `DSOAPI` class
 * `Crashlytics` - Logs crashes, non-fatal errors
