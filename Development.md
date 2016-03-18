@@ -36,16 +36,20 @@ In our `[LDTAppDelegate application:didFinishLaunchingWithOptions:]`, we compile
 
 ## Graveyard
 
-### Refactored
+### Refactory
 
-Our Profile and Campaign views are currently built in React Native, but were originally [native views](https://github.com/DoSomething/LetsDoThis-iOS/pull/831):
+Our Profile and Campaign view were originally built in [native code](https://github.com/DoSomething/LetsDoThis-iOS/pull/831), but we refactored in React Native for faster view building, and easier dynamic heights (refs [pull#687](https://github.com/DoSomething/LetsDoThis-iOS/pull/687), [pull#706](https://github.com/DoSomething/LetsDoThis-iOS/pull/706))
  
 * [LDTCampaignDetailViewController](https://github.com/DoSomething/LetsDoThis-iOS/blob/8681087f29276fa077b50f182d93695ce30cebce/Lets%20Do%20This/Controllers/Campaign/LDTCampaignDetailViewController.m) - `UICollectionView`
 *  [LDTProfileViewController](https://github.com/DoSomething/LetsDoThis-iOS/blob/8681087f29276fa077b50f182d93695ce30cebce/Lets%20Do%20This/Controllers/Profile/LDTProfileViewController.m) - - `UITableView`
 
-Refactored as React Native for easier layout and dynamic heights (refs [pull#687](https://github.com/DoSomething/LetsDoThis-iOS/pull/687), [pull#706](https://github.com/DoSomething/LetsDoThis-iOS/pull/706))
+Signups were originally modeled as a `DSOCampaignSignup` class, before the Phoenix Signups API endpoint existed. ([pull#917](https://github.com/DoSomething/LetsDoThis-iOS/pull/917))
 
-### Removed
+The `DSOUser` used to contain a `campaignSignups` property used to store User's `DSOCampaignSignup`s. For the Current User, we'd load the `campaignSignups` in memory upon app launch, to indicate which Campaigns the Current user has signed up for when viewing a list of Campaigns. The visual indicator in the list of Campaigns has since been removed (see Main Feed below), so instead of loading the Current User's Signups on upon app launch --  we query the Signups API to check if the Current User has signed up / completed the Campaign when loading the Campaign Detail. ([pull#844](https://github.com/DoSomething/LetsDoThis-iOS/pull/844)). 
+
+
+### RIP
+
 * [`InterfaceBuilderView`](https://github.com/DoSomething/LetsDoThis-iOS/pull/886/) - Helper class for creating a `UIView` from a xib with corresponding `.h` and `.m` files. Was used by the native [`LDTReportbackItemDetailView`](https://github.com/DoSomething/LetsDoThis-iOS/pull/831)
 
-* [`LDTCampaignListViewController`](https://github.com/DoSomething/LetsDoThis-iOS/pull/725) - aka The Main Feed. Was our initial first screen in v1.0.0. Implemented a `UICollectionView`, which had 4 `LDTCampaignCollectionViewCellContainer` cells for 4 different taxonomy terms (which we referred to as Interest Groups). A `LDTCampaignCollectionViewCellContainer` also contained an inner `UICollectionView` that displayed Campaigns and Reportbacks for a given Taxonomy Term and scrolled vertically. The user could swipe left and right to view the different Terms, because the outer `UICollectionView` scrolled horizontally. 
+* [`LDTCampaignListViewController`](https://github.com/DoSomething/LetsDoThis-iOS/pull/725) - aka The Main Feed. Was our initial first screen in v1.0.0. Implemented a `UICollectionView`, which had 4 `LDTCampaignCollectionViewCellContainer` cells for 4 different taxonomy terms (aka Interest Groups). A `LDTCampaignCollectionViewCellContainer` also contained an inner `UICollectionView` that displayed Campaigns and Reportbacks for a given Taxonomy Term and scrolled vertically. The user could swipe left and right to view the different Terms, because the outer `UICollectionView` scrolled horizontally. 
