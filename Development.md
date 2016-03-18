@@ -1,11 +1,24 @@
-## Overview
+DoSomething iOS was a completely native app as of 1.0.0. Version 1.0.1 introduced React Native for new features (News Feed, Cause List). As of 1.1.0:
 
-* [Gitflow](http://nvie.com/posts/a-successful-git-branching-model/) -- branch naming convention, managing releases
-* [Ray Wenderlich's style guide](https://github.com/raywenderlich/objective-c-style-guide)
+**Native**
+* Our root tab bar controller, all navigation controllers, image picker controllers
+* Onboarding
+* Login / Register
+* Submit Reportback
+* Settings
+
+**React Native**
+* News Feed
+* Cause List
+* Cause Detail
+* Campaign Detail
+* Profile
+
+Our `LDTAppDelegate` contains a public readonly `RCTBridge` property `bridge` that all of our React Views (`RCTRootView`) are initialized with. Calling the `[LDTAppDelegate.bridge.eventDispatcher sendAppEventWithName:body]` allows us to send events from native code and create corresponding listeners (`NativeAppEventEmitter`) in React Native. 
 
 ### Networking
 * `DSOAPI` - subclass of `AFHTTPSessionManager`, handles all requests to the DS API and transforms response into relevant Model classes. 
-    - Ideally this class will moved out of this repo and into our [SlothKit CocoaPod](https://github.com/DoSomething/slothkit.objc) to re-use networking code, like Github's [Octokit](https://octokit.github.io/)
+    - Ideally this class will moved out of this repo and into our [SlothKit CocoaPod](https://github.com/DoSomething/slothkit.objc) (inspired by Github's [Octokit](https://octokit.github.io/))  to share networking code in multiple iOS projects
 
 * `DSOUserManager` - singleton class with a `user` property, which stores our logged in `DSOUser` (also referred to as Current User in documentation) 
     - Also contains a `campaigns` property - an array of `DSOCampaign` objects loaded from `DSOAPI`. We store these in memory to avoid making extraneous network calls. This may get refactored to store in Core Data to further cut down on network calls [#734](https://github.com/DoSomething/LetsDoThis-iOS/issues/734)
@@ -17,7 +30,7 @@
     * Presents modals for Authentication, Reporting Back, and Settings
     * Loads the Current User if app starts with a saved API session token
 
-* `LDTReactBridge` - implements `RCTBridgeModule` protocol to communicate between native controllers and React Native components
+* `LDTReactBridge` - implements `RCTBridgeModule` protocol to export methods that allow React Native to communicate back to our native code
 
 ## Building
 
@@ -33,6 +46,7 @@ In our `[LDTAppDelegate application:didFinishLaunchingWithOptions:]`, we compile
 * We have `NSAllowsArbitraryLoads` set to `YES` to allow the `LDTNewsArticleViewController` to load any given news article ([pull#772](https://github.com/DoSomething/LetsDoThis-iOS/pull/772)) and support iOS8 (dropping iOS8 support would allow us to instead use a `SafariWebController` and keep `NSAllowsArbitraryLoads` set to `NO` for security)
 
 * React Native: Don't render a `ListView` within a `View` - it's a [gotcha](http://stackoverflow.com/questions/31492526/rendering-rows-in-react-natives-listview-component)
+
 
 ## Graveyard
 
