@@ -19,12 +19,12 @@ DoSomething iOS was a completely native app as of 1.0.0.
 Our `LDTAppDelegate` contains a public readonly `RCTBridge` property `bridge` that all of our React Views (`RCTRootView`) are initialized with. Calling the `[LDTAppDelegate.bridge.eventDispatcher sendAppEventWithName:body]` allows us to send events from native code and create corresponding listeners (`NativeAppEventEmitter`) in React Native. 
 
 ### Networking
-* `DSOAPI` - subclass of `AFHTTPSessionManager`, handles all requests to the DS API and transforms response into relevant Model classes. 
+* `DSOAPI` - subclass of `AFHTTPSessionManager`, handles all of our Objective C networking requests to the DS API and transforms response into relevant Model classes. 
     - Ideally this class will moved out of this repo and into our [SlothKit CocoaPod](https://github.com/DoSomething/slothkit.objc) (inspired by Github's [Octokit](https://octokit.github.io/))  to share networking code in multiple iOS projects
 
-* `DSOUserManager` - singleton class with a `user` property, which stores our logged in `DSOUser` (also referred to as Current User in documentation) 
-    - Also contains a `campaigns` property - an array of `DSOCampaign` objects loaded from `DSOAPI`. We store these in memory to avoid making extraneous network calls. This may get refactored to store in Core Data to further cut down on network calls [#734](https://github.com/DoSomething/LetsDoThis-iOS/issues/734)
-    - Calls `DSOAPI` methods on behalf of the Current User with various completion and error handlers, such as logging errors to Crashlytics or dispatching events to React Native 
+* `DSOUserManager` - singleton class with a `user` property, which stores our logged in `DSOUser` (also referred to as Current User in documentation)
+    - Also contains a `campaigns` property - an array of `DSOCampaign` objects loaded from `DSOAPI`. We store these in memory to avoid making extraneous network calls. This may get refactored to store in Core Data to further cut down on network calls ([#734](https://github.com/DoSomething/LetsDoThis-iOS/issues/734)).
+    - Calls `DSOAPI` methods on behalf of the Current User with various completion and error handlers, such as logging errors to Crashlytics or dispatching events to React Native.
 
 ### Controllers
 
@@ -32,11 +32,11 @@ Our `LDTAppDelegate` contains a public readonly `RCTBridge` property `bridge` th
     * Presents modals for Authentication, Reporting Back, and Settings
     * Loads the Current User if app starts with a saved API session token
 
-* `LDTReactBridge` - implements `RCTBridgeModule` protocol to export methods that allow React Native to communicate back to our native code
+* `LDTReactBridge` - implements `RCTBridgeModule` protocol to export methods that allow React Native to communicate back to our native code. 
 
 ## Building
 
-In our `[LDTAppDelegate application:didFinishLaunchingWithOptions:]`, we compile React Native from either a [local development server or from the offline bundle](https://facebook.github.io/react-native/docs/running-on-device-ios.html) based on the `environment.plist` value for `ReactNativeUseOfflineBundle` ([pull/#781](https://github.com/DoSomething/LetsDoThis-iOS/pull/781)). 
+In our `[LDTAppDelegate application:didFinishLaunchingWithOptions:]`, we run React Native from either the [local development server or from the offline bundle](https://facebook.github.io/react-native/docs/running-on-device-ios.html) based on the `environment.plist` value for `ReactNativeUseOfflineBundle` ([pull/#781](https://github.com/DoSomething/LetsDoThis-iOS/pull/781)). 
 
 * When building to device or archiving, make sure your `ReactNativeUseOfflineBundle` is set to `YES` in your `environment.plist`, otherwise the build fails on device with a `npm` not running.
 
@@ -59,7 +59,7 @@ Our Profile and Campaign view were originally built in [native code](https://git
 * [LDTCampaignDetailViewController](https://github.com/DoSomething/LetsDoThis-iOS/blob/8681087f29276fa077b50f182d93695ce30cebce/Lets%20Do%20This/Controllers/Campaign/LDTCampaignDetailViewController.m) - used `UICollectionView`
 *  [LDTProfileViewController](https://github.com/DoSomething/LetsDoThis-iOS/blob/8681087f29276fa077b50f182d93695ce30cebce/Lets%20Do%20This/Controllers/Profile/LDTProfileViewController.m) - used `UITableView`
 
-Signups are currently modeled with the `DSOSignup` class -- originally was a `DSOCampaignSignup` class, before the Phoenix Signups API endpoint existed. ([pull#917](https://github.com/DoSomething/LetsDoThis-iOS/pull/917)). We don't do much with these (and the `DSOReportback`) besides sending them to React Native via `LDTAppDelegate.bridge.eventDispatcher`.
+Signups are currently modeled with the `DSOSignup` class -- originally was a `DSOCampaignSignup` class, before the Phoenix Signups API endpoint existed. ([pull#917](https://github.com/DoSomething/LetsDoThis-iOS/pull/917)). We only use the `DSOReportback` and `DSOSignup` classes in our `DSOAPI` POST completion handlers, sending newly created entities to React Native via `LDTAppDelegate.bridge.eventDispatcher`.
 
 ### RIP
 
