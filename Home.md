@@ -1,4 +1,4 @@
-DoSomething iOS is a hybrid React Native app, using a combination of both native code (views rendered from xib files) and React Native components.
+DoSomething iOS is a hybrid React Native app, using a combination of both native code (views rendered from xib files) and React Native components. Looking for [Android](https://github.com/DoSomething/LetsDoThis-android)?
 
 ## Installation
 1. [Install React Native](https://facebook.github.io/react-native/docs/getting-started.html#requirements)
@@ -10,7 +10,7 @@ DoSomething iOS is a hybrid React Native app, using a combination of both native
     * Lets Do This/Resources/Fonts/Brandon_med.otf
 
 ## Contributing
-* [Gitflow](http://nvie.com/posts/a-successful-git-branching-model/) -- branch naming convention, managing releases
+* [Gitflow](http://nvie.com/posts/a-successful-git-branching-model/) -- branch naming convention, [managing releases](http://nvie.com/posts/a-successful-git-branching-model/#release-branches)
 * [Ray Wenderlich's style guide](https://github.com/raywenderlich/objective-c-style-guide)
 
 ## Cocoapods
