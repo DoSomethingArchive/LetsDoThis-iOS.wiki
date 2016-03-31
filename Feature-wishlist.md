@@ -1,4 +1,10 @@
+### Networking
 * Campaign view: Render once initial campaign is loaded, with a "loading" gallery view until loaded
+* Store campaign data to device to cut down on network request [#734](https://github.com/DoSomething/LetsDoThis-iOS/issues/734)
+
+### Tweaks
 * 3D Touch on app icon, link to most recent campaigns
+* "Show more" in Profile to filer Doing results to 3
+
+### Features
 * Update Reportback, Upload multiple Photos
-* Store campaigns in core data to cut down on network request
