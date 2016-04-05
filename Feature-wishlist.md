@@ -9,3 +9,4 @@
 
 ### Features
 * Update Reportback, Upload multiple Photos
+* Scroll vertically through a reportback in gallery (avoids repeating Reportback Item view if user uploads 3 promoted in a row)
