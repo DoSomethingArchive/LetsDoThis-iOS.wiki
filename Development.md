@@ -42,6 +42,18 @@ In our `[LDTAppDelegate application:didFinishLaunchingWithOptions:]`, we run Rea
 
 * Alternatively, when developing locally and testing in iOS Simulator,  `ReactNativeUseOfflineBundle` must be set to `NO`. Testing in Simulator with the value set to `YES` will result in a: `Unable to execute JS call: __fbBatchedBridge is undefined` error until we fix [#920](https://github.com/DoSomething/LetsDoThis-iOS/issues/920) -- this may be a local setup issue only.
 
+## Upgrading React Native
+
+From the root project directory:
+
+1. [Upgrade the React Native dependency](https://facebook.github.io/react-native/docs/upgrading.html#1-upgrade-the-react-native-dependency). Example:
+````
+ npm install --save react-native@0.22
+````
+
+2. `npm update`  -- Updates `node_modules` accordingly (Refs [pull#985](https://github.com/DoSomething/LetsDoThis-iOS/pull/985))
+
+3. `pod install` -- Updates React Cocoapods
 
 ## Notes
 
