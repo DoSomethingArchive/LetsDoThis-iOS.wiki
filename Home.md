@@ -2,8 +2,9 @@ DoSomething iOS is a hybrid React Native app, using a combination of both native
 
 ## Installation
 1. [Install React Native](https://facebook.github.io/react-native/docs/getting-started.html#requirements)
-2. Run `pod install` to create `Lets Do This.xcworkspace.`
-3. Add the following files to the project, which are untracked in our repo:
+2. Clone repo and `npm install` in root directory
+3. Next, run `pod install` in root directory to create `Lets Do This.xcworkspace.`
+4. Add the following files to the project, which are untracked in our repo:
     * Lets Do This/keys.plist
     * Lets Do This/environment.plist
     * Lets Do This/Resources/Fonts/Brandon_bld.otf
