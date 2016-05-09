@@ -1,6 +1,6 @@
 DoSomething iOS is a hybrid React Native app, using a combination of both native code (views rendered from xib files) and React Native components. Looking for [Android](https://github.com/DoSomething/LetsDoThis-android)?
 
-## Installation
+## Getting Started
 1. Install [React Native](https://facebook.github.io/react-native/docs/getting-started.html#requirements), [CocoaPods](https://guides.cocoapods.org/using/getting-started.html)
 2. Clone repo and `npm install` in root directory
 3. Next, run `pod install` in root directory to create our project `Lets Do This.xcworkspace` and open it in Xcode. 
@@ -9,7 +9,7 @@ DoSomething iOS is a hybrid React Native app, using a combination of both native
     * Lets Do This/environment.plist
     * Lets Do This/Resources/Fonts/Brandon_bld.otf
     * Lets Do This/Resources/Fonts/Brandon_med.otf
-5. Run the build, profit 💰 
+5. Before running the build in Xcode, run `npm start` from the main project directory to start the React Native server. 
 
 ## Contributing
 * [Gitflow](http://nvie.com/posts/a-successful-git-branching-model/) -- branch naming convention, [managing releases](http://nvie.com/posts/a-successful-git-branching-model/#release-branches)
