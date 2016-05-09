@@ -3,12 +3,13 @@ DoSomething iOS is a hybrid React Native app, using a combination of both native
 ## Installation
 1. Install [React Native](https://facebook.github.io/react-native/docs/getting-started.html#requirements), [CocoaPods](https://guides.cocoapods.org/using/getting-started.html)
 2. Clone repo and `npm install` in root directory
-3. Next, run `pod install` in root directory to create `Lets Do This.xcworkspace.`
+3. Next, run `pod install` in root directory to create our project `Lets Do This.xcworkspace` and open it in Xcode. 
 4. Add the following files to the project, which are untracked in our repo:
     * Lets Do This/keys.plist
     * Lets Do This/environment.plist
     * Lets Do This/Resources/Fonts/Brandon_bld.otf
     * Lets Do This/Resources/Fonts/Brandon_med.otf
+5. Run the build, profit 💰 
 
 ## Contributing
 * [Gitflow](http://nvie.com/posts/a-successful-git-branching-model/) -- branch naming convention, [managing releases](http://nvie.com/posts/a-successful-git-branching-model/#release-branches)
