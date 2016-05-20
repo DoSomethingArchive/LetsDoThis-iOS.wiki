@@ -9,13 +9,13 @@ DoSomething iOS is a hybrid React Native app: we use React components to power t
 * Campaign Attachments View -- renders URL in `UIWebView`
 
 **React Native components**
-* News Feed
-* Cause List, Detail
-* Reportback Gallery
+* News Feed Views
+* Cause List, Detail Views
+* Reportback Gallery View
 * Campaign Detail, Action Guides
-* Profile
+* Profile View
 
-Our `LDTAppDelegate` contains a public readonly `RCTBridge` property `bridge` that all of our React Views (`RCTRootView`) are initialized with. Calling the `[LDTAppDelegate.bridge.eventDispatcher sendAppEventWithName:body]` allows us to send events from native code and create corresponding listeners (`NativeAppEventEmitter`) in React Native. 
+Our `LDTAppDelegate` contains a public readonly `RCTBridge *bridge` property that all of our React Views (`RCTRootView`) are initialized with. Calling the `[LDTAppDelegate.bridge.eventDispatcher sendAppEventWithName:body]` allows us to send events from native code and create corresponding listeners (`NativeAppEventEmitter`) in React Native. 
 
 ### Networking
 * `DSOAPI` - subclass of `AFHTTPSessionManager`, handles all of our Objective C networking requests to the DS API and transforms response into relevant Model classes. 
