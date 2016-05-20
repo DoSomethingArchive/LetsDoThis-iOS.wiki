@@ -1,5 +1,3 @@
-DoSomething iOS is a hybrid React Native app, using a combination of both native code (views rendered from xib files) and React Native components. Looking for [Android](https://github.com/DoSomething/LetsDoThis-android)?
-
 ## Getting Started
 1. Install [React Native](https://facebook.github.io/react-native/docs/getting-started.html#requirements), [CocoaPods](https://guides.cocoapods.org/using/getting-started.html)
 2. Clone repo and `npm install` in root directory
