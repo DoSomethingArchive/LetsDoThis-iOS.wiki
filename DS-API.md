@@ -1,7 +1,7 @@
 ## Network Requests
 `https` is used for all protocols.
 
-Docs: [Northstar API](https://github.com/DoSomething/northstar/blob/dev/documentation/README.md) | [Phoenix API](https://github.com/DoSomething/phoenix/wiki/api)
+Docs: [Northstar API](https://github.com/DoSomething/northstar/blob/dev/documentation/README.md) | [Phoenix API](https://github.com/DoSomething/phoenix/wiki/api) | [News API](https://github.com/DoSomething/LetsDoThis-News/wiki/api)
 
 ### Authentication
 - **POST** `northstar.dosomething.org/v1/auth/register?create_drupal_user=1`
