@@ -1,19 +1,18 @@
-DoSomething iOS was a completely native app as of 1.0.0. 
+DoSomething iOS is a hybrid React Native app: we use React components to power the View components of some screens, rendered in native `UIViewControllers`.
 
-1.0.1 introduced React Native for new features (News Feed, Cause List). As of 1.1.0:
+**Native components**
+* Tab Bar, Navigation, Image Picker, Activity/Share View Controllers
+* Onboarding Views
+* Login / Register Views
+* Submit Reportback View
+* Settings View
+* Campaign Attachments View -- renders URL in `UIWebView`
 
-**Native**
-* Our root tab bar controller, all navigation controllers, image picker controllers, activity view controllers
-* Onboarding
-* Login / Register
-* Submit Reportback
-* Settings
-
-**React Native**
+**React Native components**
 * News Feed
-* Cause List
-* Cause Detail
-* Campaign Detail
+* Cause List, Detail
+* Reportback Gallery
+* Campaign Detail, Action Guides
 * Profile
 
 Our `LDTAppDelegate` contains a public readonly `RCTBridge` property `bridge` that all of our React Views (`RCTRootView`) are initialized with. Calling the `[LDTAppDelegate.bridge.eventDispatcher sendAppEventWithName:body]` allows us to send events from native code and create corresponding listeners (`NativeAppEventEmitter`) in React Native. 
