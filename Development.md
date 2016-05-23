@@ -3,17 +3,17 @@ DoSomething iOS is a hybrid React Native app: we use React components to power t
 **Native components**
 * Tab Bar, Navigation, Image Picker, Activity/Share View Controllers
 * Onboarding Views
-* Login / Register Views
-* Submit Reportback View
+* Login, Register Views/Networking
+* Submit Reportback View/Networking
 * Settings View
 * Campaign Attachments View -- renders URL in `UIWebView`
 
 **React Native components**
-* News Feed Views
-* Cause List, Detail Views
-* Reportback Gallery View
-* Campaign Detail, Action Guides
-* Profile View
+* News Feed Views/Networking
+* Cause List, Detail Views/Networking
+* Reportback Gallery View/Networking
+* Campaign Detail, Action Guides Views/Networking
+* Profile View/Networking
 
 Our `LDTAppDelegate` contains a public readonly `RCTBridge *bridge` property that all of our React Views (`RCTRootView`) are initialized with. Calling the `[LDTAppDelegate.bridge.eventDispatcher sendAppEventWithName:body]` allows us to send events from native code and create corresponding listeners (`NativeAppEventEmitter`) in React Native. 
 
