@@ -1,17 +1,17 @@
-Missing
+### Missing functionality
 
 * Campaign Resources section [ios#1014](https://github.com/DoSomething/LetsDoThis-iOS/issues/1014)
 
-Known issues
+### Blocked by design
+
+* Sponsor images colors (we had to hardcode NewsCorp to avoid [ios#1002](https://github.com/DoSomething/LetsDoThis-iOS/issues/1002))
+
+### Known issues
 
 * Feature - Change photo from profile [android#243](https://github.com/DoSomething/LetsDoThis-Android/issues/243)
 * Bug - networking message when offline [android#248](https://github.com/DoSomething/LetsDoThis-Android/issues/248)
 
-Blocked by design
-
-* Sponsor images colors (we had to hardcode NewsCorp to avoid [ios#1002](https://github.com/DoSomething/LetsDoThis-iOS/issues/1002)
-
-Refactor
+### Refactor
 
 * Cause List/Detail (Actions tab) colors, images, and headlines are currently hardcoded -- iOS pulls from the DS News API `get_category_index`  endpoint
 
