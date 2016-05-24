@@ -1,6 +1,7 @@
 ### Missing functionality
 
-* Campaign Resources section [ios#1014](https://github.com/DoSomething/LetsDoThis-iOS/issues/1014)
+* Campaign Resources section [ios#1014](https://github.com/DoSomething/LetsDoThis-iOS/issues/1014). 
+    * On iOS, we're still figuring out how to save PDF's for offline / printing in [#1031](https://github.com/DoSomething/LetsDoThis-iOS/issues/1031)
 
 ### Blocked by design
 
