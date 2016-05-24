@@ -1,0 +1,18 @@
+Missing
+
+* Campaign Resources section [ios#1014](https://github.com/DoSomething/LetsDoThis-iOS/issues/1014)
+
+Known issues
+
+* Feature - Change photo from profile [android#243](https://github.com/DoSomething/LetsDoThis-Android/issues/243)
+* Bug - networking message when offline [android#248](https://github.com/DoSomething/LetsDoThis-Android/issues/248)
+
+Blocked by design
+
+* Sponsor images colors (we had to hardcode NewsCorp to avoid [ios#1002](https://github.com/DoSomething/LetsDoThis-iOS/issues/1002)
+
+Refactor
+
+* Cause List/Detail (Actions tab) colors, images, and headlines are currently hardcoded -- iOS pulls from the DS News API `get_category_index`  endpoint
+
+* As mentioned in [android#273](https://github.com/DoSomething/LetsDoThis-Android/issues/273) -- rebuild native News Feed instead of React Native? (React Native currently at v26, and releases happen faster than we are likely to keep up with on Android. We definitely see our fair share of [crash reports](https://github.com/DoSomething/LetsDoThis-Android/issues/278) referencing React Native code)
