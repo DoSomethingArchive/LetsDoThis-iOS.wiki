@@ -1,16 +1,17 @@
 ### Missing functionality
 
-* Campaign Resources section [ios#1014](https://github.com/DoSomething/LetsDoThis-iOS/issues/1014). 
-    * On iOS, we're still figuring out how to save PDF's for offline / printing in [#1031](https://github.com/DoSomething/LetsDoThis-iOS/issues/1031)
+* Campaign Resources section [iOS#1014](https://github.com/DoSomething/LetsDoThis-iOS/issues/1014). 
+    * On iOS, we're still figuring out how to save PDF's for offline / printing in [iOS#1031](https://github.com/DoSomething/LetsDoThis-iOS/issues/1031)
 
 ### Blocked by design
 
-* Sponsor images colors (we had to hardcode NewsCorp to avoid [ios#1002](https://github.com/DoSomething/LetsDoThis-iOS/issues/1002))
+* Sponsor images colors (we had to hardcode NewsCorp to avoid [iOS#1002](https://github.com/DoSomething/LetsDoThis-iOS/issues/1002))
 
 ### Known issues
 
 * Feature - Change photo from profile [android#243](https://github.com/DoSomething/LetsDoThis-Android/issues/243)
 * Bug - networking message when offline [android#248](https://github.com/DoSomething/LetsDoThis-Android/issues/248)
+* Profile sort - [android#242](https://github.com/DoSomething/LetsDoThis-Android/issues/242)
 
 ### Refactor
 
