@@ -9,8 +9,12 @@
 
 ### Known issues
 
-* Feature - Change photo from profile [android#243](https://github.com/DoSomething/LetsDoThis-Android/issues/243)
-* Bug - networking message when offline [android#248](https://github.com/DoSomething/LetsDoThis-Android/issues/248)
+#### Features
+* Change photo from profile [android#243](https://github.com/DoSomething/LetsDoThis-Android/issues/243)
+* Display self reportback on completed Campaign view - [android#193](https://github.com/DoSomething/LetsDoThis-Android/issues/193)
+
+#### Bugs
+* Networking error message [android#248](https://github.com/DoSomething/LetsDoThis-Android/issues/248)
 * Profile sort - [android#242](https://github.com/DoSomething/LetsDoThis-Android/issues/242)
 
 ### Refactor
