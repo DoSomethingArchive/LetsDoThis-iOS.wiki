@@ -1,7 +1,8 @@
 ### Missing functionality
 
-* Campaign Resources section [iOS#1014](https://github.com/DoSomething/LetsDoThis-iOS/issues/1014). 
-    * On iOS, we're still figuring out how to save PDF's for offline / printing in [iOS#1031](https://github.com/DoSomething/LetsDoThis-iOS/issues/1031)
+* Campaign Resources section [iOS#1014](https://github.com/DoSomething/LetsDoThis-iOS/issues/1014) -- should allow for saving Campaign attachments (PDF's) for offline / printing in [iOS#1031](https://github.com/DoSomething/LetsDoThis-iOS/issues/1031)
+
+* Potential: [Campaign webview URL for Organation campaign](https://docs.google.com/a/dosomething.org/document/d/1Z64cd2ebJkO-VZk2LGlDJchA5sAoJmcdt72KUGrBb5g/edit?usp=sharing)
 
 ### Blocked by design
 
