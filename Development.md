@@ -61,6 +61,10 @@ From the root project directory:
 * React Native: Don't render a `ListView` within a `View` - it's a [gotcha](http://stackoverflow.com/questions/31492526/rendering-rows-in-react-natives-listview-component)
 
 
+## Troubleshooting
+
+* Xcode doesn't see your iPhone when connected: http://stackoverflow.com/questions/10087985/xcode-doesnt-see-my-ios-device-but-itunes-does
+
 ## Graveyard
 
 ### Refactory
