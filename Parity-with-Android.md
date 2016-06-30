@@ -22,4 +22,6 @@
 
 * Cause List/Detail (Actions tab) colors, images, and headlines are currently hardcoded -- iOS pulls from the DS News API `get_category_index`  endpoint
 
+* Use oAuth / Northstar v2 endpoints for authentication instead of v1 (ios#910)[https://github.com/DoSomething/LetsDoThis-iOS/issues/910]
+
 * As mentioned in [android#273](https://github.com/DoSomething/LetsDoThis-Android/issues/273) -- rebuild native News Feed instead of React Native? (React Native currently at v26, and releases happen faster than we are likely to keep up with on Android. We definitely see our fair share of [crash reports](https://github.com/DoSomething/LetsDoThis-Android/issues/278) referencing React Native code)
