@@ -2,11 +2,12 @@
 
 * Campaign Resources section [iOS#1014](https://github.com/DoSomething/LetsDoThis-iOS/issues/1014) -- should allow for saving Campaign attachments (PDF's) for offline / printing in [iOS#1031](https://github.com/DoSomething/LetsDoThis-iOS/issues/1031)
 
+* Sponsor images colors (we had to hardcode NewsCorp to avoid [iOS#1002](https://github.com/DoSomething/LetsDoThis-iOS/issues/1002))
+
 ### Blocked by design
 
-* View campaign on web (and stay logged in) [iOS#1035](https://github.com/DoSomething/LetsDoThis-iOS/issues/1035) -- does not exist in iOS yet
+* ~View campaign on web (and stay logged in) [iOS#1035](https://github.com/DoSomething/LetsDoThis-iOS/issues/1035) -- does not exist in iOS yet~
 
-* Sponsor images colors (we had to hardcode NewsCorp to avoid [iOS#1002](https://github.com/DoSomething/LetsDoThis-iOS/issues/1002))
 
 ### Known issues
 
